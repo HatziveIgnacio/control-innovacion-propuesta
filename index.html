@@ -15,13 +15,20 @@
         :root {
             --primary-blue: #0052cc;
             --secondary-blue: #0066ff;
-            --light-blue: #e6f0ff;
+            --light-blue: #1a3a52;
             --eco-green: #00a86b;
             --dark-green: #008c3a;
-            --text-dark: #1a1a2e;
-            --text-light: #616161;
-            --white: #ffffff;
-            --border-light: #e8e8e8;
+            --light-green: #1a3a2e;
+            --teal: #0097a7;
+            --emerald: #00695c;
+            --text-dark: #ffffff;
+            --text-light: #b0b0b0;
+            --white: #1a1a2e;
+            --border-light: #333333;
+            --bg-dark: #0f0f1a;
+            --bg-darker: #0a0a12;
+            --card-bg: #1a1a2e;
+            --card-bg-light: #252538;
         }
 
         body {
@@ -29,6 +36,7 @@
             line-height: 1.6;
             color: var(--text-dark);
             overflow-x: hidden;
+            background: var(--bg-dark);
         }
 
         /* Navigation */
@@ -36,11 +44,12 @@
             position: fixed;
             width: 100%;
             top: 0;
-            background: rgba(255, 255, 255, 0.98);
+            background: rgba(15, 15, 26, 0.95);
             backdrop-filter: blur(10px);
             padding: 1rem 2rem;
             z-index: 1000;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .nav-container {
@@ -81,7 +90,7 @@
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
-            color: var(--white);
+            color: var(--text-dark);
             padding: 7rem 2rem 5rem;
             text-align: center;
             margin-top: 4rem;
@@ -152,7 +161,7 @@
         .cta-button {
             display: inline-block;
             background: var(--eco-green);
-            color: var(--white);
+            color: var(--text-dark);
             padding: 1rem 2.5rem;
             border-radius: 50px;
             text-decoration: none;
@@ -171,14 +180,14 @@
 
         .cta-button.secondary {
             background: transparent;
-            border-color: var(--white);
-            color: var(--white);
+            border-color: var(--text-dark);
+            color: var(--text-dark);
             margin-left: 1rem;
         }
 
         .cta-button.secondary:hover {
-            background: var(--white);
-            color: var(--primary-blue);
+            background: var(--text-dark);
+            color: var(--bg-dark);
         }
 
         /* Content Sections */
@@ -192,7 +201,10 @@
             font-size: 2.5rem;
             font-weight: 700;
             margin-bottom: 1rem;
-            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--primary-blue), var(--eco-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             text-align: center;
         }
 
@@ -208,7 +220,7 @@
 
         /* El Problema */
         .problema-section {
-            background: linear-gradient(135deg, rgba(0, 82, 204, 0.05) 0%, rgba(0, 168, 107, 0.05) 100%);
+            background: var(--bg-darker);
         }
 
         .problema-content {
@@ -220,7 +232,10 @@
 
         .problema-text h3 {
             font-size: 1.8rem;
-            color: var(--primary-blue);
+            background: linear-gradient(135deg, var(--primary-blue), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1.5rem;
         }
 
@@ -238,12 +253,19 @@
         }
 
         .stat-card {
-            background: var(--white);
+            background: var(--card-bg-light);
             padding: 1.5rem;
             border-radius: 12px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
             border-left: 4px solid var(--eco-green);
+            border-top: 4px solid var(--secondary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 82, 204, 0.35);
+            transform: translateY(-4px);
         }
 
         .stat-value {
@@ -269,7 +291,7 @@
         .mock-image {
             width: 100%;
             height: 300px;
-            background: linear-gradient(135deg, var(--light-blue), rgba(0, 168, 107, 0.1));
+            background: linear-gradient(135deg, rgba(0, 82, 204, 0.15), rgba(0, 168, 107, 0.1));
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -278,16 +300,17 @@
             font-style: italic;
             position: relative;
             overflow: hidden;
+            border: 1px solid rgba(0, 168, 107, 0.2);
         }
 
         .mock-image i {
             font-size: 4rem;
-            color: rgba(0, 82, 204, 0.3);
+            color: rgba(0, 82, 204, 0.5);
         }
 
         /* La Solución */
         .solucion-section {
-            background: var(--white);
+            background: var(--bg-dark);
         }
 
         .solucion-tech {
@@ -313,13 +336,14 @@
             flex-shrink: 0;
             width: 50px;
             height: 50px;
-            background: var(--light-blue);
+            background: linear-gradient(135deg, rgba(0, 82, 204, 0.2), rgba(0, 168, 107, 0.15));
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--primary-blue);
+            color: var(--eco-green);
             font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 82, 204, 0.2);
         }
 
         .tech-content h4 {
@@ -334,13 +358,14 @@
         }
 
         .architecture-diagram {
-            background: linear-gradient(135deg, var(--light-blue) 0%, rgba(0, 168, 107, 0.08) 100%);
+            background: linear-gradient(135deg, rgba(0, 82, 204, 0.1) 0%, rgba(0, 168, 107, 0.08) 100%);
             padding: 2rem;
             border-radius: 12px;
             min-height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 1px solid rgba(0, 168, 107, 0.2);
         }
 
         .diagram-content {
@@ -356,7 +381,7 @@
 
         /* Valor Agregado */
         .valor-section {
-            background: linear-gradient(135deg, rgba(0, 82, 204, 0.03) 0%, rgba(0, 168, 107, 0.03) 100%);
+            background: var(--bg-darker);
         }
 
         .valor-grid {
@@ -366,18 +391,38 @@
         }
 
         .valor-card {
-            background: var(--white);
+            background: var(--card-bg-light);
             padding: 2.5rem;
             border-radius: 12px;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
             border-top: 4px solid var(--eco-green);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .valor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--eco-green), var(--teal));
+        }
+
+        .valor-card:nth-child(2)::before {
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .valor-card:nth-child(3)::before {
+            background: linear-gradient(90deg, var(--teal), var(--eco-green));
         }
 
         .valor-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 8px 30px rgba(0, 82, 204, 0.15);
+            box-shadow: 0 8px 30px rgba(0, 82, 204, 0.35);
         }
 
         .valor-icon {
@@ -400,16 +445,17 @@
 
         /* Dashboard Mockup */
         .dashboard-section {
-            background: var(--white);
+            background: var(--bg-dark);
         }
 
         .dashboard-container {
-            background: linear-gradient(135deg, var(--text-dark) 0%, #2d2d44 100%);
+            background: linear-gradient(135deg, #0f1624 0%, #1a2332 50%, #0d3b47 100%);
             border-radius: 16px;
             padding: 2rem;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 82, 204, 0.25);
+            border: 1px solid rgba(0, 168, 107, 0.3);
         }
 
         .dashboard-header {
@@ -422,7 +468,7 @@
         }
 
         .dashboard-header h3 {
-            color: var(--white);
+            color: var(--text-dark);
             font-size: 1.3rem;
         }
 
@@ -444,7 +490,7 @@
 
         .control-button:hover {
             background: var(--eco-green);
-            color: var(--white);
+            color: var(--text-dark);
         }
 
         .dashboard-content {
@@ -454,7 +500,7 @@
         }
 
         .heatmap-container {
-            background: linear-gradient(135deg, rgba(0, 168, 107, 0.1) 0%, rgba(255, 193, 7, 0.1) 50%, rgba(255, 87, 34, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(0, 168, 107, 0.2) 0%, rgba(0, 151, 167, 0.2) 50%, rgba(255, 193, 7, 0.15) 100%);
             border-radius: 8px;
             padding: 1.5rem;
             min-height: 250px;
@@ -463,13 +509,14 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
+            border: 1px solid rgba(0, 168, 107, 0.5);
         }
 
         .heatmap-title {
             position: absolute;
             top: 1rem;
             left: 1.5rem;
-            color: var(--white);
+            color: var(--text-dark);
             font-size: 1rem;
             font-weight: 600;
         }
@@ -480,7 +527,7 @@
         }
 
         .chart-container {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 168, 107, 0.08);
             border-radius: 8px;
             padding: 1.5rem;
             min-height: 250px;
@@ -488,10 +535,11 @@
             flex-direction: column;
             justify-content: space-around;
             position: relative;
+            border: 1px solid rgba(0, 168, 107, 0.3);
         }
 
         .chart-title {
-            color: var(--white);
+            color: var(--text-dark);
             font-size: 1rem;
             font-weight: 600;
             margin-bottom: 1rem;
@@ -525,10 +573,98 @@
             width: 90%;
         }
 
+        /* Pertinencia para CORFO */
+        .pertinencia-section {
+            background: var(--bg-darker);
+        }
+
+        .pertinencia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pertinencia-card {
+            background: var(--card-bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-bottom: 4px solid transparent;
+        }
+
+        .pertinencia-card:nth-child(1) {
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .pertinencia-card:nth-child(2) {
+            border-bottom-color: var(--eco-green);
+        }
+
+        .pertinencia-card:nth-child(3) {
+            border-bottom-color: var(--teal);
+        }
+
+        .pertinencia-card:nth-child(4) {
+            border-bottom-color: #ff6b35;
+        }
+
+        .pertinencia-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 82, 204, 0.35);
+        }
+
+        .pertinencia-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 1.8rem;
+        }
+
+        .pertinencia-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .pertinencia-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive for Pertinencia */
+        @media (max-width: 768px) {
+            .pertinencia-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .pertinencia-card {
+                padding: 1.5rem;
+            }
+
+            .pertinencia-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .pertinencia-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+
         /* Call to Action */
         .cta-final {
             background: linear-gradient(135deg, var(--primary-blue) 0%, var(--eco-green) 100%);
-            color: var(--white);
+            color: var(--text-dark);
             padding: 4rem 2rem;
             text-align: center;
             border-radius: 16px;
@@ -548,10 +684,11 @@
 
         /* Footer */
         footer {
-            background: var(--text-dark);
-            color: var(--white);
+            background: linear-gradient(135deg, #0a0a15 0%, #0d1a2e 100%);
+            color: var(--text-dark);
             padding: 3rem 2rem;
             text-align: center;
+            border-top: 1px solid rgba(0, 168, 107, 0.2);
         }
 
         .footer-content {
@@ -576,13 +713,15 @@
             font-size: 0.9rem;
             opacity: 0.8;
             line-height: 1.8;
+            color: var(--text-light);
         }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid rgba(0, 168, 107, 0.2);
             padding-top: 2rem;
             font-size: 0.9rem;
-            opacity: 0.7;
+            opacity: 0.8;
+            color: var(--text-light);
         }
 
         /* Responsive */
@@ -698,6 +837,7 @@
                 <li><a href="#problema">El Problema</a></li>
                 <li><a href="#solucion">La Solución</a></li>
                 <li><a href="#valor">Valor Agregado</a></li>
+                <li><a href="#pertinencia">Por qué CORFO</a></li>
                 <li><a href="#dashboard">Dashboard</a></li>
             </ul>
         </div>
@@ -813,9 +953,9 @@
 
                 <div class="architecture-diagram">
                     <div class="diagram-content">
-                        <i class="fas fa-network-wired"></i>
-                        <h4 style="margin-top: 1rem;">Arquitectura Integrada</h4>
-                        <p style="margin-top: 1rem; font-size: 0.9rem;">Satélites → Pipeline ETL → Modelos DL → API REST → Dashboard Interactivo</p>
+                        <i class="fas fa-lightbulb"></i>
+                        <h4 style="margin-top: 1rem;">Visión Integrada</h4>
+                        <p style="margin-top: 1rem; font-size: 0.9rem;">Del Cielo a la Acción: Datos Satelitales → Inteligencia Artificial → Decisiones Preventivas</p>
                     </div>
                 </div>
             </div>
@@ -847,6 +987,50 @@
                     <i class="fas fa-expand valor-icon"></i>
                     <h3>Escalabilidad Nacional</h3>
                     <p>Infraestructura preparada para monitorear simultáneamente múltiples zonas críticas de Chile con mínima inversión operativa adicional por cada nueva área incorporada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pertinencia para CORFO -->
+    <section class="pertinencia-section" id="pertinencia">
+        <div class="section">
+            <h2 class="section-title">¿Por qué es pertinente para CORFO?</h2>
+            <p class="section-subtitle">
+                EcoPredict se alinea estratégicamente con la misión de CORFO de impulsar innovación y competitividad en Chile
+            </p>
+
+            <div class="pertinencia-grid">
+                <div class="pertinencia-card">
+                    <div class="pertinencia-icon" style="background: linear-gradient(135deg, #0052cc, #0066ff);">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Alineación Estratégica</h3>
+                    <p>Resuelve un desafío crítico de sostenibilidad ambiental, eje prioritario en la agenda pública y de competitividad de Chile.</p>
+                </div>
+
+                <div class="pertinencia-card">
+                    <div class="pertinencia-icon" style="background: linear-gradient(135deg, #00a86b, #008c3a);">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Impacto Ambiental</h3>
+                    <p>Reduce significativamente el costo operativo de monitoreo ambiental nacional, permitiendo inversión en otras iniciativas de CORFO.</p>
+                </div>
+
+                <div class="pertinencia-card">
+                    <div class="pertinencia-icon" style="background: linear-gradient(135deg, #0097a7, #00695c);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Retorno de Innovación</h3>
+                    <p>Demuestra capacidad de generar soluciones tecnológicas de alto valor que posicionan a Chile como líder en innovación ambiental.</p>
+                </div>
+
+                <div class="pertinencia-card">
+                    <div class="pertinencia-icon" style="background: linear-gradient(135deg, #ff6b35, #f7931e);">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Prevención de Riesgos</h3>
+                    <p>Anticipa crisis ambientales, evitando costos de remediación tardía y daños a ecosistemas críticos de valor económico nacional.</p>
                 </div>
             </div>
         </div>
@@ -897,18 +1081,7 @@
         </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="section">
-        <div class="cta-final">
-            <h2><i class="fas fa-rocket"></i> Transforma la Gestión Ambiental con EcoPredict</h2>
-            <p>
-                Una solución innovadora de Ingeniería Civil Informática, respaldada por CORFO para monitoreo ambiental inteligente y escalable.
-            </p>
-            <button class="cta-button" onclick="alert('Prototipo en desarrollo - Contacta para más información')">
-                <i class="fas fa-envelope"></i> Solicitar Demostración
-            </button>
-        </div>
-    </section>
+
 
     <!-- Footer -->
     <footer>
@@ -922,13 +1095,9 @@
                     <h4><i class="fas fa-graduation-cap"></i> Contexto Académico</h4>
                     <p>Trabajo de la asignatura de Innovación Digital, Pontificia Universidad Católica de Valparaíso. Especialización: Ingeniería Civil Informática.</p>
                 </div>
-                <div class="footer-section">
-                    <h4><i class="fas fa-tags"></i> Tecnologías</h4>
-                    <p>Deep Learning • Análisis Satelital • Cloud Computing • APIs REST • Microservicios • Data Engineering</p>
-                </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 EcoPredict - Innovación para la Sostenibilidad. Todos los derechos reservados.</p>
+                <p>&copy; Ignacio Layana Silva - EcoPredict 2026</p>
             </div>
         </div>
     </footer>
